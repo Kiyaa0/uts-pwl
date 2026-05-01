@@ -40,11 +40,13 @@ class BooksController extends Controller implements HasMiddleware
             'penulis' => 'required|string|max:255',
             'harga'   => 'required|numeric|min:0',
             'stock'   => 'required|numeric|min:0',
+            'tambah_stock' => 'required|numeric|min:1'
         ]);
 
+        $book->incerement('stock', $validated['tambah_stock']);
         Books::create($validated);
 
-        return redirect()->route('books.index')->with('success', 'Buku berhasil ditambahkan!');
+        return redirect()->route('books.index')->with('success', 'stok buku berhasil ditambahkan!');
     }
 
     public function edit(Books $book)
